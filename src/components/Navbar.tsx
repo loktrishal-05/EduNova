@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Sparkles, Compass, UserCheck } from 'lucide-react';
-import { useNovaStore, WorldType } from '@/store/useNovaStore';
+import { Sparkles, Compass, UserCheck, Video } from 'lucide-react';
+import { useNovaStore } from '@/store/useNovaStore';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -27,7 +27,7 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-4 md:pt-6 pointer-events-none">
       <nav
-        className={`max-w-5xl mx-auto px-5 py-3 rounded-full glass-pill transition-all duration-500 pointer-events-auto flex items-center justify-between ${
+        className={`max-w-6xl mx-auto px-5 py-3 rounded-full glass-pill transition-all duration-500 pointer-events-auto flex items-center justify-between ${
           scrolled ? 'shadow-2xl shadow-black/80 bg-[#0D0D12]/90 border-white/10' : 'bg-[#0D0D12]/60 border-white/05'
         }`}
         aria-label="Main Navigation"
@@ -49,7 +49,7 @@ export default function Navbar() {
         </Link>
 
         {/* Quiet Nav Links */}
-        <div className="hidden md:flex items-center gap-7 text-xs font-medium font-body text-[#9E9EA9]">
+        <div className="hidden lg:flex items-center gap-6 text-xs font-medium font-body text-[#9E9EA9]">
           <button
             onClick={() => scrollToSection('pulse-chapter')}
             className={`transition-colors hover:text-[#2DD4BF] ${
@@ -75,6 +75,13 @@ export default function Navbar() {
             MOTION <span className="text-[10px] font-mono text-white/30 ml-0.5">(Phys)</span>
           </button>
           <button
+            onClick={() => scrollToSection('subject-videos')}
+            className="transition-colors hover:text-white flex items-center gap-1 text-[#2DD4BF] font-medium"
+          >
+            <Video className="w-3.5 h-3.5 text-[#2DD4BF]" />
+            Subject Videos
+          </button>
+          <button
             onClick={() => scrollToSection('nova-engine')}
             className="transition-colors hover:text-white flex items-center gap-1"
           >
@@ -94,7 +101,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => scrollToSection('world-selector')}
-            className="relative group px-4 py-1.5 rounded-full text-xs font-medium font-body bg-white/05 hover:bg-white/10 text-white border border-white/10 transition-all duration-300 hover:border-white/20 active:scale-95"
+            className="relative group px-4 py-1.5 rounded-full text-xs font-medium font-body bg-white/05 hover:bg-white/10 text-white border border-white/10 transition-all duration-300 hover:border-white/20 active:scale-95 cursor-pointer"
           >
             <span className="flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5 text-[#2DD4BF] transition-transform duration-300 group-hover:rotate-45" />

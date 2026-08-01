@@ -9,6 +9,7 @@ import WorldSelectorSection from '@/components/WorldSelectorSection';
 import PulseChapterSection from '@/components/PulseChapterSection';
 import FluxChapterSection from '@/components/FluxChapterSection';
 import MotionChapterSection from '@/components/MotionChapterSection';
+import SubjectVideoBrowserSection from '@/components/SubjectVideoBrowserSection';
 import NovaEngineSection from '@/components/NovaEngineSection';
 import GamificationSection from '@/components/GamificationSection';
 import DashboardPreviewSection from '@/components/DashboardPreviewSection';
@@ -40,6 +41,9 @@ export default function Home() {
 
           {/* Chapter 6: MOTION (Physics Everyday Science City Trajectory) */}
           <MotionChapterSection />
+
+          {/* Subject Video Curriculum Browser (Subject Nav Bar + Video Explanations & Descriptions) */}
+          <SubjectVideoBrowserSection />
 
           {/* Chapter 7: The Nova Engine (Adaptive AI Telemetry & Tutor Widget) */}
           <NovaEngineSection />
