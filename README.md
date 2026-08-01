@@ -1,70 +1,99 @@
-# Getting Started with Create React App
+# 🌌 EduNova — AI-Driven Gamified Science Education Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+EduNova is a premium, story-driven science learning platform designed for children aged 8–15. Built around three distinct narrative worlds—**PULSE (Biology)**, **FLUX (Chemistry)**, and **MOTION (Physics)**—EduNova replaces traditional textbook memorization with cinematic 3D visuals, video-quiz game hubs, and adaptive AI telemetry.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## ✨ Features
 
-### `yarn start`
+- **🎨 Near-Black Visual Aesthetic**: Styled with near-black (`#08080B`) stage architecture, Fraunces display typography, Space Grotesk UI, and per-world bioluminescent design tokens.
+- **🔮 Live 3D Nova Shader Orb (`NovaOrb3D`)**: Interactive React Three Fiber GLSL Perlin noise vertex shader orb with adaptive fallback for reduced motion and low-power devices.
+- **🕹️ 3 Interactive Science Video Quest Hubs**:
+  - 🧬 **PULSE (Biology)**: 8-Unit Micro-Cell Expedition (Digestive, Nervous, Respiratory, Circulatory, Skeletal, Muscular, Immune, Excretory) with 31 timestamp video checkpoints.
+  - 🧪 **FLUX (Chemistry)**: 5-Unit Virtual Lab Expedition (Lab Safety, Acids & Bases, Crystallization, Sublimation, Solutions) with 17 timestamp video checkpoints.
+  - ⚡ **MOTION (Physics)**: 4-Unit Science City Expedition (Morning Fluid Dynamics, Commute Kinematics, Playground Kinetics, Home Thermodynamics) with 15 timestamp video checkpoints.
+- **📺 Curriculum Video Browser**: Subject navigation bar for Biology, Chemistry, and Physics with topic takeaways, study guides, and lesson notes.
+- **🤖 Nova AI Engine & Telemetry**: Adaptive learning telemetry, modality toggles (Visual/Audio/Interactive), and interactive mascot assistant (`nova-mascot.png`).
+- **📊 Parent & Teacher Portal**: Concept mastery radar, quiz history logs, and COPPA/FERPA compliance badge.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+---
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## 🛠️ Technology Stack
 
-### `yarn test`
+- **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) + Custom Glassmorphism Utilities
+- **3D Graphics**: [Three.js](https://threejs.org/) & [React Three Fiber](https://r3f.docs.pmnd.rs/)
+- **Animations & Smooth Scroll**: [GSAP ScrollTrigger](https://gsap.com/) & [Lenis](https://lenis.darkroom.engineering/)
+- **State Management**: [Zustand](https://zustand-demo.pmnd.rs/)
+- **Icons**: [Lucide React](https://lucide.dev/)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `yarn build`
+## 🚀 Getting Started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Prerequisites
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- [Node.js](https://nodejs.org/) v18.17+ or v20+
+- `npm` or `yarn` or `pnpm`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Installation
 
-### `yarn eject`
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/edunova.git
+   cd edunova
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+2. **Install dependencies**:
+   ```bash
+   npm install --legacy-peer-deps
+   ```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+3. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+---
 
-## Learn More
+## 📦 Production Build & Testing
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+To test the optimized production build locally:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+# Typecheck
+npx tsc --noEmit
 
-### Code Splitting
+# Production Build
+npm run build
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+# Start Production Server
+npm run start
+```
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🌐 One-Click Deployment to Vercel
 
-### Making a Progressive Web App
+EduNova is optimized for zero-config deployment on **Vercel**:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+1. Push your code to a GitHub repository:
+   ```bash
+   git remote add origin https://github.com/YOUR_USERNAME/edunova.git
+   git branch -M main
+   git push -u origin main
+   ```
 
-### Advanced Configuration
+2. Go to [Vercel Dashboard](https://vercel.com/new).
+3. Import your `edunova` repository.
+4. Keep default build command (`npm run build`) and output directory (`.next`).
+5. Click **Deploy**.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+## 📄 License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `yarn build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+EduNova is open-source under the [MIT License](LICENSE).
