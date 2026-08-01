@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Stage colors */
+    --stage-bg: #08080B;
+    --stage-card: #0D0D12;
+    --stage-card-hover: #14141C;
+    --stage-border: rgba(255, 255, 255, 0.07);
+    --stage-border-bright: rgba(255, 255, 255, 0.18);
+    
+    /* Text tokens */
+    --text-primary: #F3F4F8;
+    --text-secondary: #9E9EA9;
+    --text-muted: #5C5C68;
+    
+    /* Per-world accents - PULSE (Biology) */
+    --pulse-teal: #2DD4BF;
+    --pulse-crimson: #FF4D5E;
+    --pulse-glow: rgba(45, 212, 191, 0.2);
+    
+    /* Per-world accents - FLUX (Chemistry) */
+    --flux-violet: #8B5CF6;
+    --flux-cyan: #22D3EE;
+    --flux-glow: rgba(139, 92, 246, 0.2);
+    
+    /* Per-world accents - MOTION (Physics) */
+    --motion-amber: #F59E0B;
+    --motion-blue: #3B82F6;
+    --motion-glow: rgba(245, 158, 11, 0.2);
+    
+    /* Typography Font Families */
+    --font-display: var(--font-fraunces), Georgia, serif;
+    --font-body: var(--font-space-grotesk), system-ui, sans-serif;
+    --font-mono: var(--font-ibm-plex-mono), monospace;
+  }
+
+  html {
+    background-color: var(--stage-bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--stage-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Custom Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Eyebrow tracking and styling */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* World specific accent utility classes */
+.text-pulse-teal { color: var(--pulse-teal); }
+.text-pulse-crimson { color: var(--pulse-crimson); }
+.bg-pulse-teal { background-color: var(--pulse-teal); }
+.border-pulse-teal { border-color: var(--pulse-teal); }
+
+.text-flux-violet { color: var(--flux-violet); }
+.text-flux-cyan { color: var(--flux-cyan); }
+.bg-flux-violet { background-color: var(--flux-violet); }
+.border-flux-violet { border-color: var(--flux-violet); }
+
+.text-motion-amber { color: var(--motion-amber); }
+.text-motion-blue { color: var(--motion-blue); }
+.bg-motion-amber { background-color: var(--motion-amber); }
+.border-motion-amber { border-color: var(--motion-amber); }
+
+/* SVG Noise Grain Overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+
+/* Floating Glass Nav Pill */
+.glass-pill {
+  background: rgba(13, 13, 18, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.6);
+}
+
+.glass-card {
+  background: rgba(15, 15, 22, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--stage-border);
+}
+
+.glass-card:hover {
+  border-color: var(--stage-border-bright);
+}
+
+/* Nova Orb CSS Fallback */
+.css-orb {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: url(#goo) blur(18px);
+}
+
+.css-orb-blob {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  animation: orbMorph 8s ease-in-out infinite alternate;
+}
+
+.css-orb-blob-1 {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 30%, #FF4D5E, transparent 70%);
+}
+
+.css-orb-blob-2 {
+  width: 90%;
+  height: 90%;
+  top: 5%;
+  left: 5%;
+  background: radial-gradient(circle at 70% 70%, #2DD4BF, transparent 70%);
+  animation-delay: -2s;
+}
+
+.css-orb-blob-3 {
+  width: 80%;
+  height: 80%;
+  top: 10%;
+  left: 10%;
+  background: radial-gradient(circle at 50% 50%, #8B5CF6, transparent 70%);
+  animation-delay: -4s;
+}
+
+@keyframes orbMorph {
+  0% {
+    transform: scale(1) translate(0px, 0px) rotate(0deg);
+  }
+  33% {
+    transform: scale(1.08) translate(12px, -8px) rotate(60deg);
+  }
+  66% {
+    transform: scale(0.95) translate(-10px, 12px) rotate(120deg);
+  }
+  100% {
+    transform: scale(1.05) translate(6px, -4px) rotate(180deg);
+  }
+}
+
+/* Keyboard accessibility focus rings */
+*:focus-visible {
+  outline: 2px solid var(--pulse-teal);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .css-orb-blob {
+    animation: none !important;
+  }
+}
