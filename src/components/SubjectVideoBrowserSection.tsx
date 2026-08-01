@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Activity, Beaker, Zap, Play, Pause, Volume2, VolumeX, BookOpen, CheckCircle, Download, Sparkles, Clock, Layers } from 'lucide-react';
 
 interface VideoModule {
@@ -38,30 +38,30 @@ const subjectCatalog: SubjectCategory[] = [
     modules: [
       {
         id: 'bio-1',
-        title: 'Cellular Respiration & Pepsin Enzymes',
-        duration: '4 min 15 sec',
-        videoSrc: '/media/video/pulse-bg-loop.mp4',
+        title: 'Digestive System & Pepsin Enzyme Breakdown',
+        duration: '3 min 30 sec',
+        videoSrc: '/media/video/b1-digestive.mp4',
         posterSrc: '/media/image/pulse-poster.jpg',
-        description: 'Explore how stomach acid (pH 1.5–2.0) and pepsin enzymes break down complex protein chains into absorbable peptide fragments during digestion.',
+        description: 'Explore mechanical chewing in the mouth, muscle wave peristalsis down the esophagus, and chemical acid breakdown in the stomach into small intestine nutrient absorption.',
         takeaways: [
-          'Pepsin cleaves peptide bonds at acidic pH levels.',
-          'Stomach mucus prevents self-digestion by gastric juices.',
-          'Mitochondrial ATP production relies on absorbed amino acids.',
+          'Teeth and saliva initiate mechanical and chemical breakdown.',
+          'Stomach acid (pH 1.5-2.0) converts chewed food into a soupy liquid.',
+          'Small intestine absorbs digested nutrients directly into circulation.',
         ],
         difficulty: 'Intermediate',
         author: 'Dr. Evelyn Vance • Bio-Cell Lead',
       },
       {
         id: 'bio-2',
-        title: 'Synaptic Action Potentials & Neural Speed',
-        duration: '5 min 30 sec',
-        videoSrc: '/media/video/hero-orb-loop.mp4',
-        posterSrc: '/media/image/hero-poster.jpg',
-        description: 'Watch 120 m/s electrical impulses travel down myelinated nerve axons and cross 20-nanometer synaptic clefts via neurotransmitter vesicles.',
+        title: 'Nervous System Signals & Reflex Action Arc',
+        duration: '3 min 00 sec',
+        videoSrc: '/media/video/b2-nervous.mp4',
+        posterSrc: '/media/image/pulse-poster.jpg',
+        description: 'Trace 120 m/s electrical nerve signals traveling from the brain down spinal highways to muscles, and observe automatic reflex protective responses.',
         takeaways: [
-          'Action potentials depolarize axon membrane channels.',
-          'Neurotransmitters bind specifically to post-synaptic receptors.',
-          'Myelin sheaths accelerate impulse conduction velocity.',
+          'Nerve impulses travel as tiny electrical messages along neural pathways.',
+          'The brain acts as command central transmitting movement commands.',
+          'Reflex arcs trigger immediate automatic responses during danger.',
         ],
         difficulty: 'Advanced',
         author: 'Prof. Aris Thorne • Neuro-Explorer',
@@ -79,30 +79,30 @@ const subjectCatalog: SubjectCategory[] = [
     modules: [
       {
         id: 'chem-1',
-        title: 'Acid-Base Titration & Phenolphthalein Endpoints',
-        duration: '3 min 45 sec',
-        videoSrc: '/media/video/flux-bg-loop.mp4',
+        title: 'Virtual Lab Tools & Pre-Experiment Safety Mastery',
+        duration: '3 min 15 sec',
+        videoSrc: '/media/video/c1-labtools.mp4',
         posterSrc: '/media/image/flux-poster.jpg',
-        description: 'Step into the virtual beaker lab to mix Hydrochloric Acid with Sodium Hydroxide. Observe the instant magenta pink endpoint as pH exceeds 8.2.',
+        description: 'Meet the five core lab companions: beakers, test tubes, Bunsen burners, pH strips, and safety goggles. Learn safety protocols before executing reactions.',
         takeaways: [
-          'Phenolphthalein turns pink in basic (OH⁻ rich) solutions.',
-          'Neutralization yields salt (NaCl) and pure water (H₂O).',
-          'Exothermic reactions release measurable thermal energy.',
+          'Safety goggles shield eyes from unexpected splashes and thermal heat.',
+          'pH strips identify acidity and basicity in liquid solutions.',
+          'Always complete pre-experiment safety checks before operating burners.',
         ],
         difficulty: 'Beginner',
         author: 'Dr. Clara Sterling • Reactive Chemistry',
       },
       {
         id: 'chem-2',
-        title: 'Carbon Dioxide Gas Effervescence',
-        duration: '4 min 10 sec',
-        videoSrc: '/media/video/flux-bg-loop.mp4',
+        title: 'Acids, Bases & pH Indicator Color Shift Transitions',
+        duration: '3 min 30 sec',
+        videoSrc: '/media/video/c2-acidbase.mp4',
         posterSrc: '/media/image/flux-poster.jpg',
-        description: 'Analyze double replacement kinetics between acetic acid (vinegar) and sodium bicarbonate (baking soda) producing energetic CO₂ bubbles.',
+        description: 'Discover chemical properties distinguishing acidic from basic liquids using pH indicators, comparing household lemon juice (acid) and soap (base).',
         takeaways: [
-          'Carbonic acid decomposes instantly into H₂O and CO₂ gas.',
-          'Endothermic absorption drops solution temperature.',
-          'Gas pressure increases proportionately in closed vessels.',
+          'Acids and bases describe fundamental chemical properties of liquids.',
+          'Chemical indicators undergo visual color shifts to reveal pH levels.',
+          'Lemon juice is a household acid; soap represents an everyday base.',
         ],
         difficulty: 'Intermediate',
         author: 'Dr. Clara Sterling • Reactive Chemistry',
@@ -116,34 +116,34 @@ const subjectCatalog: SubjectCategory[] = [
     accent: '#F59E0B',
     accentBg: 'bg-[#F59E0B]/10',
     accentBorder: 'border-[#F59E0B]/40',
-    tagline: 'Decode parabolic basketball trajectories, friction coefficients, and induction circuits.',
+    tagline: 'Decode fluid dynamics, mechanical friction, and parabolic projectile trajectories.',
     modules: [
       {
         id: 'phys-1',
-        title: 'Parabolic Basketball Trajectories & Gravity',
-        duration: '5 min 02 sec',
-        videoSrc: '/media/video/motion-bg-loop.mp4',
+        title: 'Fluid Dynamics & Morning Circuit Lighting',
+        duration: '3 min 30 sec',
+        videoSrc: '/media/video/p1-morning.mp4',
         posterSrc: '/media/image/motion-poster.jpg',
-        description: 'Calculate optimal launch angles (theta) and initial velocities (v₀) against 9.81 m/s² gravitational acceleration to score swish shots every time.',
+        description: 'Understand water pressure flowing from high to low pressure in pipes, closed electrical circuits powering light bulbs, and continuous charge flow.',
         takeaways: [
-          'Horizontal velocity remains constant (ignoring air drag).',
-          'Vertical velocity decelerates under downward gravity g.',
-          'Maximum range is achieved at a 45° launch angle.',
+          'Water pressure pushes fluids toward lower-pressure spout openings.',
+          'Closing an electrical circuit permits continuous charge movement.',
+          'Electric current consists of tiny charges moving continuously through wire.',
         ],
         difficulty: 'Intermediate',
         author: 'Capt. Marcus Vance • Kinetic Physics',
       },
       {
         id: 'phys-2',
-        title: 'Friction Coefficients & Skateboard Momentum',
-        duration: '4 min 20 sec',
-        videoSrc: '/media/video/hero-orb-loop.mp4',
-        posterSrc: '/media/image/hero-poster.jpg',
-        description: 'Compare friction forces between polyurethane wheels on smooth asphalt versus rough gravel to understand momentum decay.',
+        title: 'Kinematics Speed & Bicycle Braking Friction',
+        duration: '3 min 30 sec',
+        videoSrc: '/media/video/p2-commute.mp4',
+        posterSrc: '/media/image/motion-poster.jpg',
+        description: 'Analyze distance covered per unit of time, friction as an opposing contact force, and how mechanical bicycle brakes apply friction to wheels.',
         takeaways: [
-          'Normal force is directly proportional to object mass.',
-          'Kinetic friction coefficient (μ) opposes direction of motion.',
-          'Lower friction surfaces maximize kinetic energy retention.',
+          'Speed measures distance traveled over a specific amount of time.',
+          'Friction is a contact force opposing relative surface motion.',
+          'Mechanical brakes press pads against rims to convert motion into stopping power.',
         ],
         difficulty: 'Beginner',
         author: 'Capt. Marcus Vance • Kinetic Physics',
@@ -157,6 +157,7 @@ export default function SubjectVideoBrowserSection() {
   const [activeModuleIndex, setActiveModuleIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const activeSubject = subjectCatalog.find((s) => s.id === activeSubjectId)!;
   const currentModule = activeSubject.modules[activeModuleIndex] || activeSubject.modules[0];
@@ -168,25 +169,19 @@ export default function SubjectVideoBrowserSection() {
   };
 
   const togglePlay = () => {
-    const video = document.getElementById('subjectBrowserVideo') as HTMLVideoElement;
-    if (video) {
+    if (videoRef.current) {
       if (isPlaying) {
-        video.pause();
+        videoRef.current.pause();
         setIsPlaying(false);
       } else {
-        video.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+        videoRef.current.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
       }
-    } else {
-      setIsPlaying(!isPlaying);
     }
   };
 
   const toggleMute = () => {
-    const video = document.getElementById('subjectBrowserVideo') as HTMLVideoElement;
-    if (video) {
-      video.muted = !isMuted;
-      setIsMuted(!isMuted);
-    } else {
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted;
       setIsMuted(!isMuted);
     }
   };
@@ -229,7 +224,7 @@ export default function SubjectVideoBrowserSection() {
               onClick={() => handleSubjectChange('pulse')}
               className={`flex-1 sm:flex-none px-6 py-3 rounded-xl font-body text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer ${
                 activeSubjectId === 'pulse'
-                  ? 'bg-[#2DD4BF] text-black shadow-lg shadow-[#2DD4BF]/20 scale-102'
+                  ? 'bg-[#2DD4BF] text-black shadow-lg shadow-[#2DD4BF]/20 scale-102 font-bold'
                   : 'bg-white/03 text-[#9E9EA9] hover:bg-white/08 hover:text-white'
               }`}
             >
@@ -241,7 +236,7 @@ export default function SubjectVideoBrowserSection() {
               onClick={() => handleSubjectChange('flux')}
               className={`flex-1 sm:flex-none px-6 py-3 rounded-xl font-body text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer ${
                 activeSubjectId === 'flux'
-                  ? 'bg-[#8B5CF6] text-white shadow-lg shadow-[#8B5CF6]/20 scale-102'
+                  ? 'bg-[#8B5CF6] text-white shadow-lg shadow-[#8B5CF6]/20 scale-102 font-bold'
                   : 'bg-white/03 text-[#9E9EA9] hover:bg-white/08 hover:text-white'
               }`}
             >
@@ -253,7 +248,7 @@ export default function SubjectVideoBrowserSection() {
               onClick={() => handleSubjectChange('motion')}
               className={`flex-1 sm:flex-none px-6 py-3 rounded-xl font-body text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer ${
                 activeSubjectId === 'motion'
-                  ? 'bg-[#F59E0B] text-black shadow-lg shadow-[#F59E0B]/20 scale-102'
+                  ? 'bg-[#F59E0B] text-black shadow-lg shadow-[#F59E0B]/20 scale-102 font-bold'
                   : 'bg-white/03 text-[#9E9EA9] hover:bg-white/08 hover:text-white'
               }`}
             >
@@ -274,22 +269,23 @@ export default function SubjectVideoBrowserSection() {
           <div className="lg:col-span-7 space-y-6">
             <div className="relative aspect-video w-full rounded-2xl overflow-hidden glass-card border border-white/10 shadow-2xl bg-[#0D0D12] group">
               <video
-                id="subjectBrowserVideo"
+                ref={videoRef}
                 key={currentModule.videoSrc}
                 poster={currentModule.posterSrc}
                 src={currentModule.videoSrc}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover cursor-pointer"
                 playsInline
                 muted={isMuted}
+                onClick={togglePlay}
                 onEnded={() => setIsPlaying(false)}
               />
 
               {/* Play Overlay */}
               {!isPlaying && (
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col items-center justify-center gap-4 transition-opacity duration-300">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col items-center justify-center gap-4 transition-opacity duration-300 pointer-events-none">
                   <button
                     onClick={togglePlay}
-                    className="w-18 h-18 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover:scale-110 transition-all duration-300 shadow-2xl cursor-pointer"
+                    className="w-18 h-18 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 flex items-center justify-center group-hover:scale-110 transition-all duration-300 shadow-2xl cursor-pointer pointer-events-auto"
                   >
                     <div
                       className="w-12 h-12 rounded-full flex items-center justify-center text-black"
@@ -309,7 +305,7 @@ export default function SubjectVideoBrowserSection() {
                     onClick={togglePlay}
                     className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
                   >
-                    {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-white" />}
+                    {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-white ml-0.5" />}
                   </button>
                   <span className="font-mono text-xs text-[#9E9EA9] flex items-center gap-1">
                     <Clock className="w-3 h-3" />
@@ -322,7 +318,7 @@ export default function SubjectVideoBrowserSection() {
                     onClick={toggleMute}
                     className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
                   >
-                    {isMuted ? <VolumeX className="w-3.5 h-3.5 text-red-400" /> : <Volume2 className="w-3.5 h-3.5" />}
+                    {isMuted ? <VolumeX className="w-3.5 h-3.5 text-red-400" /> : <Volume2 className="w-3.5 h-3.5 text-white" />}
                   </button>
 
                   <span
