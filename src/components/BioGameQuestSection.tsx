@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { Play, Pause, Award, Coins, CheckCircle2, ArrowRight, RotateCcw, Sparkles, Volume2, VolumeX, ShieldCheck, Gamepad2, Brain, Activity, Heart, Flame, Layers } from 'lucide-react';
+import { Play, Pause, Award, Coins, CheckCircle2, ArrowRight, Sparkles, Volume2, VolumeX, Gamepad2, Activity, Heart, ShieldCheck, Dumbbell, Shield, Droplets } from 'lucide-react';
 import { useNovaStore } from '@/store/useNovaStore';
 
 export interface GameScene {
@@ -455,6 +455,225 @@ export const bioQuestLevels: BioQuestLevel[] = [
       },
     ],
   },
+  {
+    id: 'muscular',
+    levelNumber: 6,
+    title: 'The Muscular System Powerhouse',
+    systemName: 'MUSCULAR SYSTEM',
+    accent: '#FF4D5E',
+    videoSrc: '/media/video/b6-muscular.mp4',
+    posterSrc: '/media/image/pulse-poster.jpg',
+    rewardCoins: 150,
+    badgeName: 'Flex Explorer: Muscular Master',
+    scenes: [
+      {
+        sceneNumber: 1,
+        title: 'How a Muscle Contracts and Relaxes',
+        timestamp: '0:00 – 0:55',
+        secondsStart: 0,
+        coreConcept: 'Muscle Contraction & Shortening',
+        explanation: 'Welcome back, micro-cell-sized explorer! Whenever you want to move, your brain sends a signal telling your muscles to contract—which means tighten up and pull shorter—and then relax back to their original length. This smooth tightening and relaxing motion is what powers every single bend, flex, and step you make!',
+        question: 'What does a muscle do when it contracts to move a body part?',
+        options: [
+          'It turns into a solid bone',
+          'It tightens and pulls shorter',
+          'It expands like a balloon with air',
+          'It melts into liquid',
+        ],
+        correctAnswer: 1,
+        whyExplanation: 'Muscle contraction occurs when muscle fibers shorten and tighten to pull on bones or tissues.',
+        interactionType: 'Tap-the-organ: Tap the muscle on screen to activate interactive contraction/relaxation model.',
+      },
+      {
+        sceneNumber: 2,
+        title: 'Muscles Working in Opposing Pairs',
+        timestamp: '0:56 – 1:50',
+        secondsStart: 56,
+        coreConcept: 'Opposing Muscle Pair Coordination',
+        explanation: 'Did you know that muscles can only pull, not push? That’s why your body uses muscles working in pairs—when one muscle contracts to pull a bone in one direction, its partner relaxes, and then they swap roles to pull it back!',
+        question: 'Why do muscles work in pairs to move your limbs back and forth?',
+        options: [
+          'Muscles can only push bones, so two are needed to pull',
+          'Muscles can only pull, so one contracts while the other relaxes',
+          'One muscle holds water while the other pumps air',
+          'Joints destroy muscles if they work alone',
+        ],
+        correctAnswer: 1,
+        whyExplanation: 'Because muscles can only exert force by contracting (pulling), they must work in opposing pairs to move bones in different directions.',
+        interactionType: 'Drag-to-match: Match "Contracting Bicep" with "Flexing Arm Up" and "Contracting Tricep" with "Straightening Arm Down".',
+      },
+      {
+        sceneNumber: 3,
+        title: 'Muscles and Everyday Movement/Exercise',
+        timestamp: '1:51 – 2:45',
+        secondsStart: 111,
+        coreConcept: 'Exercise Adaptation & Strength',
+        explanation: 'Whether you’re running on the playground, riding a bike, or holding a heavy book, hundreds of muscles work together to power your everyday movements! Regular exercise and physical activity keep these muscle pairs strong, flexible, and ready for action.',
+        question: 'How does regular physical exercise affect your muscular system?',
+        options: [
+          'It turns your bones into soft tissue',
+          'It helps your muscles stay strong and work together efficiently',
+          'It stops your heart from pumping blood',
+          'It reduces the number of muscles in your body',
+        ],
+        correctAnswer: 1,
+        whyExplanation: 'Regular exercise builds muscle endurance and strength, helping muscles perform everyday movements efficiently.',
+        interactionType: 'Tap challenge: Tap virtual fitness equipment to observe muscle pair activation.',
+      },
+    ],
+  },
+  {
+    id: 'immune',
+    levelNumber: 7,
+    title: 'The Immune System Defense Squad',
+    systemName: 'IMMUNE SYSTEM',
+    accent: '#2DD4BF',
+    videoSrc: '/media/video/b7-immune.mp4',
+    posterSrc: '/media/image/pulse-poster.jpg',
+    rewardCoins: 150,
+    badgeName: 'Immune Guardian',
+    scenes: [
+      {
+        sceneNumber: 1,
+        title: 'What Germs Are (Microscopic Invaders)',
+        timestamp: '0:00 – 0:45',
+        secondsStart: 0,
+        coreConcept: 'Viral & Bacterial Pathogen Threats',
+        explanation: 'Hey there, fellow explorer! As we shrink down to micro-cell size inside the body, we can see tiny invaders called germs—like unwanted viruses and bacteria—trying to sneak in. They are so microscopic you can\'t see them with normal eyes, but down here, they stand out clearly as foreign threats!',
+        question: 'What are germs inside the human body?',
+        options: [
+          'Helpful nutrients that fuel muscles',
+          'Microscopic viral and bacterial invaders that can cause illness',
+          'Specialized cells that build bones',
+          'Signals sent by the brain',
+        ],
+        correctAnswer: 1,
+        whyExplanation: 'Germs are foreign viral and bacterial threats that try to enter and disrupt the body\'s systems.',
+        interactionType: 'Drag-to-Match: Classify microscopic shapes into "Germ Invaders" vs. "Healthy Body Cells".',
+      },
+      {
+        sceneNumber: 2,
+        title: 'White Blood Cells as Defenders',
+        timestamp: '0:45 – 1:30',
+        secondsStart: 45,
+        coreConcept: 'Leukocyte Patrol & Defense',
+        explanation: 'Look ahead! Those glowing, heroic cells patrolling our bloodstream are white blood cells. Think of them as the body\'s personal defense squad, constantly patrolling every pathway to protect us from harm.',
+        question: 'What is the primary role of white blood cells in the body?',
+        options: [
+          'Carrying oxygen to the lungs',
+          'Breaking down food in the stomach',
+          'Defending the body against viral and bacterial threats',
+          'Pumping blood through the heart',
+        ],
+        correctAnswer: 2,
+        whyExplanation: 'White blood cells act as specialized defenders that locate and fight off invading threats.',
+        interactionType: 'Tap-the-Cell Challenge: Tap patrolling white blood cells in the bloodstream to activate defensive scanners.',
+      },
+      {
+        sceneNumber: 3,
+        title: 'Fighting Off an Active Infection',
+        timestamp: '1:30 – 2:30',
+        secondsStart: 90,
+        coreConcept: 'Phagocytosis & Infection Neutralization',
+        explanation: 'Alert, team! A group of bacterial threats has entered, but our white blood cells are springing into action to surround and destroy them. By working together, your body neutralizes the infection and keeps all your vital systems running safely!',
+        question: 'How does the immune system overcome an active infection?',
+        options: [
+          'By waiting for the invaders to leave on their own',
+          'By leading white blood cells to target and eliminate the invaders',
+          'By stopping all cellular transport in the blood',
+          'By removing healthy tissue from the area',
+        ],
+        correctAnswer: 1,
+        whyExplanation: 'The body responds to infections by sending white blood cells directly to defeat foreign threats.',
+        interactionType: 'Drag-and-Guide Mission: Drag white blood cells to surround and neutralize incoming bacterial clusters.',
+      },
+      {
+        sceneNumber: 4,
+        title: 'How Hygiene Helps (Outer Barrier Shield)',
+        timestamp: '2:30 – 3:30',
+        secondsStart: 150,
+        coreConcept: 'Preventive Hygiene & Outer Defense',
+        explanation: 'We did it—the body is safe! But remember, keeping clean and washing your hands acts like an outer shield, stopping germs before they ever reach our internal team. Staying healthy is a team effort between your outer habits and your inner micro-defenders!',
+        question: 'How does good hygiene (like handwashing) assist your body\'s immune system?',
+        options: [
+          'It replaces the need for white blood cells entirely',
+          'It stops many germs from entering the body in the first place',
+          'It speeds up the heart rate during exercise',
+          'It changes how blood flows through arteries',
+        ],
+        correctAnswer: 1,
+        whyExplanation: 'Practicing hygiene reduces the volume of germs that try to enter the body, lowering the burden on internal defenses.',
+        interactionType: 'Drag-Label: Drag hygiene habits (handwashing, surface cleaning) onto Outer Barrier Shield.',
+      },
+    ],
+  },
+  {
+    id: 'excretory',
+    levelNumber: 8,
+    title: 'The Excretory Cleanup System',
+    systemName: 'EXCRETORY SYSTEM',
+    accent: '#22D3EE',
+    videoSrc: '/media/video/b8-excretory.mp4',
+    posterSrc: '/media/image/pulse-poster.jpg',
+    rewardCoins: 150,
+    badgeName: 'Master Cell Explorer',
+    scenes: [
+      {
+        sceneNumber: 1,
+        title: 'Cleaning the Blood (Metabolic Waste)',
+        timestamp: '0:00 – 1:00',
+        secondsStart: 0,
+        coreConcept: 'Metabolic Waste & Body Regulation',
+        explanation: 'As micro-cell-sized explorers navigating through the body, we see our cells hard at work every second using energy and creating leftover materials called waste! If these waste products built up inside our bloodstream, they could harm our healthy tissues. That is why our body has a dedicated cleanup system to continuously identify and remove extra waste!',
+        question: 'Why does the body need to remove waste products from the bloodstream?',
+        options: [
+          'To stop cells from making energy',
+          'To prevent extra waste from building up and harming healthy tissues',
+          'To change the color of our blood cells',
+          'To speed up how fast our bones grow',
+        ],
+        correctAnswer: 1,
+        whyExplanation: 'Removing leftover waste keeps the body safe, balanced, and functioning properly.',
+        interactionType: 'Tap-the-Organ: Tap cell waste particles in 3D bloodstream to collect them for processing.',
+      },
+      {
+        sceneNumber: 2,
+        title: 'The Kidneys: Master Filters',
+        timestamp: '1:00 – 2:15',
+        secondsStart: 60,
+        coreConcept: 'Renal Filtration Mechanics',
+        explanation: 'Next on our journey, we arrive at two incredible bean-shaped organs called the kidneys! Acting like ultra-fine biological filters, the kidneys constantly strain our blood, separating useful nutrients to keep in circulation while filtering out unwanted waste and extra fluid.',
+        question: 'What is the primary function of the kidneys when processing blood?',
+        options: [
+          'To pump oxygen into the lungs',
+          'To filter waste and extra fluid out of the blood while retaining useful nutrients',
+          'To digest solid food inside the stomach',
+          'To send nerve signals directly to the brain',
+        ],
+        correctAnswer: 1,
+        whyExplanation: 'The kidneys act as natural filters that clean the blood by removing extra fluid and waste products.',
+        interactionType: 'Drag-Label: Drag Clean Blood, Filtered Waste, and Nutrients labels onto 3D kidney filter model.',
+      },
+      {
+        sceneNumber: 3,
+        title: 'The Waste Pathway to Bladder',
+        timestamp: '2:15 – 3:30',
+        secondsStart: 135,
+        coreConcept: 'Ureter Transport & Bladder Storage',
+        explanation: 'Once the kidneys filter out the unwanted waste and extra fluid, it turns into liquid waste that flows down narrow tubes toward the bladder. The bladder safely stores this fluid until the body is ready to eliminate it completely, finishing our waste removal mission!',
+        question: 'Where does filtered liquid waste travel after leaving the kidneys?',
+        options: [
+          'It flows back into the heart to be pumped to the lungs',
+          'It travels down tubes to the bladder where it is stored until elimination',
+          'It turns into solid bone tissue',
+          'It moves directly into the stomach to help break down food',
+        ],
+        correctAnswer: 1,
+        whyExplanation: 'Liquid waste exits the kidneys through connecting tubes and collects in the bladder for elimination.',
+        interactionType: 'Drag-to-Match: Match Kidneys, Connecting Tubes, and Bladder to their waste removal roles.',
+      },
+    ],
+  },
 ];
 
 export default function BioGameQuestSection() {
@@ -490,7 +709,6 @@ export default function BioGameQuestSection() {
     setIsAnswered(false);
     setIsCorrect(false);
 
-    // Jump video to timestamp start
     if (videoRef.current) {
       videoRef.current.currentTime = currentLevel.scenes[sceneIdx].secondsStart;
       videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
@@ -515,7 +733,6 @@ export default function BioGameQuestSection() {
     if (activeSceneIndex < currentLevel.scenes.length - 1) {
       handleSceneSelect(activeSceneIndex + 1);
     } else {
-      // Level completed!
       setLevelCompleted(true);
       addPoints(currentLevel.rewardCoins);
     }
@@ -554,12 +771,12 @@ export default function BioGameQuestSection() {
             <div className="flex items-center gap-2">
               <Gamepad2 className="w-5 h-5" style={{ color: currentLevel.accent }} />
               <span className="eyebrow" style={{ color: currentLevel.accent }}>
-                INTERACTIVE VIDEO GAME QUEST & QUIZ
+                BIOLOGY HUMAN BODY 8-UNIT VIDEO QUEST
               </span>
             </div>
             <h2 className="font-display text-4xl sm:text-5xl font-light text-white mt-3">
-              Play & Learn: <span className="italic font-normal" style={{ color: currentLevel.accent }}>
-                Biological Expeditions
+              PULSE: Human Body <span className="italic font-normal" style={{ color: currentLevel.accent }}>
+                Micro-Cell Expeditions
               </span>
             </h2>
           </div>
@@ -569,7 +786,7 @@ export default function BioGameQuestSection() {
             <div className="flex items-center gap-2">
               <Award className="w-5 h-5 text-[#2DD4BF]" />
               <div className="font-mono">
-                <span className="text-[10px] text-[#9E9EA9] block">QUEST SCORE</span>
+                <span className="text-[10px] text-[#9E9EA9] block">BIOLOGY SCORE</span>
                 <span className="text-base font-semibold text-white">{gameScore} PTS</span>
               </div>
             </div>
@@ -586,29 +803,29 @@ export default function BioGameQuestSection() {
 
         {/* Level Navigation Bar */}
         <div className="glass-pill p-2 rounded-2xl flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
             {bioQuestLevels.map((lvl, idx) => (
               <button
                 key={lvl.id}
                 onClick={() => handleLevelSelect(idx)}
-                className={`px-4 py-2.5 rounded-xl font-body text-xs font-semibold transition-all duration-300 flex items-center gap-2 cursor-pointer ${
+                className={`px-3 py-2 rounded-xl font-body text-xs font-semibold transition-all duration-300 flex items-center gap-1.5 cursor-pointer ${
                   activeLevelIndex === idx
                     ? 'bg-white text-black shadow-lg shadow-white/10 scale-102 font-bold'
                     : 'bg-white/03 text-[#9E9EA9] hover:bg-white/08 hover:text-white'
                 }`}
               >
                 <span className="w-2 h-2 rounded-full" style={{ backgroundColor: lvl.accent }} />
-                <span>L{lvl.levelNumber}: {lvl.systemName}</span>
+                <span>L{lvl.levelNumber}: {lvl.systemName.split(' ')[0]}</span>
               </button>
             ))}
           </div>
 
           <span className="hidden lg:inline-block font-mono text-xs text-[#5C5C68] px-4">
-            LEVEL {currentLevel.levelNumber} OF 5
+            BIOLOGY UNIT {currentLevel.levelNumber} OF 8
           </span>
         </div>
 
-        {/* Main Interactive Stage Grid */}
+        {/* Main Stage Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Video Explorer Stage */}
           <div className="lg:col-span-7 space-y-6">
@@ -695,9 +912,8 @@ export default function BioGameQuestSection() {
             </div>
           </div>
 
-          {/* Right Column: Interactive Game Quiz & Explanation Hub */}
+          {/* Right Column: Quiz & Explanation Hub */}
           <div className="lg:col-span-5 glass-card rounded-2xl p-8 border border-white/10 space-y-6 flex flex-col justify-between relative overflow-hidden">
-            {/* Level Completion Modal State */}
             {levelCompleted ? (
               <div className="space-y-6 text-center py-8">
                 <div className="w-20 h-20 rounded-full mx-auto bg-gradient-to-tr from-[#2DD4BF] to-[#8B5CF6] flex items-center justify-center text-black shadow-2xl animate-bounce">
@@ -706,13 +922,13 @@ export default function BioGameQuestSection() {
 
                 <div className="space-y-2">
                   <span className="font-mono text-xs text-[#2DD4BF] uppercase tracking-wider block">
-                    LEVEL COMPLETED!
+                    BIOLOGY UNIT COMPLETED!
                   </span>
                   <h3 className="font-display text-3xl font-light text-white">
                     {currentLevel.badgeName}
                   </h3>
                   <p className="font-body text-xs text-[#9E9EA9] max-w-xs mx-auto">
-                    You mastered all {currentLevel.scenes.length} scene checkpoints! Awarded +{currentLevel.rewardCoins} EduCoins.
+                    You completed all {currentLevel.scenes.length} scene checkpoints! Awarded +{currentLevel.rewardCoins} EduCoins.
                   </p>
                 </div>
 
@@ -721,7 +937,7 @@ export default function BioGameQuestSection() {
                     onClick={() => handleLevelSelect((activeLevelIndex + 1) % bioQuestLevels.length)}
                     className="px-6 py-3 rounded-full bg-white text-black font-body text-xs font-bold hover:bg-neutral-100 transition-all flex items-center gap-2 cursor-pointer"
                   >
-                    <span>Next Level Quest</span>
+                    <span>Next Biology Unit</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -805,7 +1021,7 @@ export default function BioGameQuestSection() {
                     )}
                   </div>
 
-                  {/* Suggested Micro-Interaction Hint */}
+                  {/* Micro-Interaction Hint */}
                   <div className="p-3 rounded-lg bg-white/02 border border-white/05 font-mono text-[11px] text-[#9E9EA9] flex items-center gap-2">
                     <Activity className="w-3.5 h-3.5 text-[#2DD4BF] shrink-0" />
                     <span className="truncate">{currentScene.interactionType}</span>
