@@ -9,6 +9,7 @@ import WorldSelectorSection from '@/components/WorldSelectorSection';
 import PulseChapterSection from '@/components/PulseChapterSection';
 import FluxChapterSection from '@/components/FluxChapterSection';
 import MotionChapterSection from '@/components/MotionChapterSection';
+import BioGameQuestSection from '@/components/BioGameQuestSection';
 import SubjectVideoBrowserSection from '@/components/SubjectVideoBrowserSection';
 import NovaEngineSection from '@/components/NovaEngineSection';
 import GamificationSection from '@/components/GamificationSection';
@@ -42,7 +43,10 @@ export default function Home() {
           {/* Chapter 6: MOTION (Physics Everyday Science City Trajectory) */}
           <MotionChapterSection />
 
-          {/* Subject Video Curriculum Browser (Subject Nav Bar + Video Explanations & Descriptions) */}
+          {/* Bio Quest Video Game Hub (Interactive 5-Level Biology Quest with Real Desktop Videos) */}
+          <BioGameQuestSection />
+
+          {/* Subject Video Curriculum Browser */}
           <SubjectVideoBrowserSection />
 
           {/* Chapter 7: The Nova Engine (Adaptive AI Telemetry & Tutor Widget) */}

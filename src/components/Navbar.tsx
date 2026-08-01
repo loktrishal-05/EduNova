@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Sparkles, Compass, UserCheck, Video } from 'lucide-react';
+import { Sparkles, Compass, UserCheck, Video, Gamepad2 } from 'lucide-react';
 import { useNovaStore } from '@/store/useNovaStore';
 
 export default function Navbar() {
@@ -49,7 +49,7 @@ export default function Navbar() {
         </Link>
 
         {/* Quiet Nav Links */}
-        <div className="hidden lg:flex items-center gap-6 text-xs font-medium font-body text-[#9E9EA9]">
+        <div className="hidden lg:flex items-center gap-5 text-xs font-medium font-body text-[#9E9EA9]">
           <button
             onClick={() => scrollToSection('pulse-chapter')}
             className={`transition-colors hover:text-[#2DD4BF] ${
@@ -75,11 +75,18 @@ export default function Navbar() {
             MOTION <span className="text-[10px] font-mono text-white/30 ml-0.5">(Phys)</span>
           </button>
           <button
-            onClick={() => scrollToSection('subject-videos')}
-            className="transition-colors hover:text-white flex items-center gap-1 text-[#2DD4BF] font-medium"
+            onClick={() => scrollToSection('bio-quest-game')}
+            className="transition-colors hover:text-white flex items-center gap-1 text-[#2DD4BF] font-semibold"
           >
-            <Video className="w-3.5 h-3.5 text-[#2DD4BF]" />
-            Subject Videos
+            <Gamepad2 className="w-3.5 h-3.5 text-[#2DD4BF]" />
+            Bio Quest Game
+          </button>
+          <button
+            onClick={() => scrollToSection('subject-videos')}
+            className="transition-colors hover:text-white flex items-center gap-1"
+          >
+            <Video className="w-3.5 h-3.5 text-[#8B5CF6]" />
+            Curriculum
           </button>
           <button
             onClick={() => scrollToSection('nova-engine')}
@@ -87,13 +94,6 @@ export default function Navbar() {
           >
             <Sparkles className="w-3 h-3 text-[#2DD4BF]" />
             Nova Engine
-          </button>
-          <button
-            onClick={() => scrollToSection('adult-dashboard')}
-            className="transition-colors hover:text-white flex items-center gap-1"
-          >
-            <UserCheck className="w-3 h-3 text-[#9E9EA9]" />
-            Parents & Teachers
           </button>
         </div>
 
