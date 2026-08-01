@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Zap, Play, RotateCcw, Compass, ArrowRight, Gauge } from 'lucide-react';
+import { Zap, ArrowRight, Gauge } from 'lucide-react';
 import { useNovaStore } from '@/store/useNovaStore';
+import ChapterBackgroundVideo from './ChapterBackgroundVideo';
 
 interface ScenePhysics {
   id: string;
@@ -61,7 +62,6 @@ export default function MotionChapterSection() {
 
   const currentScene = physicsScenes[activeSceneIndex];
 
-  // Calculate live trajectory coordinates for SVG curve
   const calculatePath = () => {
     const points: string[] = [];
     const g = 9.81;
@@ -90,8 +90,13 @@ export default function MotionChapterSection() {
 
   return (
     <section id="motion-chapter" className="relative py-28 px-6 md:px-12 bg-[#08080B] border-t border-white/05 overflow-hidden">
-      {/* Kinetic Amber & Electric Blue Ambient Glow */}
-      <div className="absolute top-1/2 left-1/4 w-[500px] h-[500px] bg-gradient-to-r from-[#F59E0B]/15 to-[#3B82F6]/10 blur-[140px] pointer-events-none rounded-full" />
+      {/* Chapter Ambient Background Video */}
+      <ChapterBackgroundVideo
+        mp4Src="/media/video/motion-bg-loop.mp4"
+        posterSrc="/media/image/motion-poster.jpg"
+        accentColor="#F59E0B"
+        overlayOpacity="bg-[#08080B]/85"
+      />
 
       <div className="max-w-6xl mx-auto space-y-16 relative z-10">
         {/* Chapter Header */}
@@ -163,10 +168,8 @@ export default function MotionChapterSection() {
 
               {/* Trajectory Canvas Box */}
               <div className="relative h-56 w-full rounded-xl bg-[#0D0D12] border border-white/10 p-4 flex flex-col justify-between overflow-hidden">
-                {/* SVG Graph Grid lines */}
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:20px_20px]" />
 
-                {/* Animated Trajectory SVG Curve */}
                 <svg className="absolute inset-0 w-full h-full pointer-events-none">
                   <path
                     d={calculatePath()}
@@ -244,7 +247,6 @@ export default function MotionChapterSection() {
               </div>
             </div>
 
-            {/* Bottom Status */}
             <div className="pt-4 border-t border-white/08 flex items-center justify-between font-mono text-xs text-[#5C5C68]">
               <span>KINETIC PHYSICS SIMULATOR</span>
               <span className="text-[#F59E0B]">REAL-TIME VECTOR TRAJECTORY</span>

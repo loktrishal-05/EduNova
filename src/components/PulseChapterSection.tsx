@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Activity, Heart, ShieldCheck, Cpu, ChevronRight, Award, CheckCircle2 } from 'lucide-react';
+import { Activity, Heart, ShieldCheck, ChevronRight, Award, CheckCircle2 } from 'lucide-react';
 import { useNovaStore } from '@/store/useNovaStore';
+import ChapterBackgroundVideo from './ChapterBackgroundVideo';
 
 interface SystemStop {
   id: string;
@@ -84,8 +85,13 @@ export default function PulseChapterSection() {
 
   return (
     <section id="pulse-chapter" className="relative py-28 px-6 md:px-12 bg-[#08080B] border-t border-white/05 overflow-hidden">
-      {/* Bioluminescent Teal & Pulse Crimson Ambient Background Glow */}
-      <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-gradient-to-r from-[#2DD4BF]/15 to-[#FF4D5E]/10 blur-[140px] pointer-events-none rounded-full" />
+      {/* Chapter Ambient Background Video */}
+      <ChapterBackgroundVideo
+        mp4Src="/media/video/pulse-bg-loop.mp4"
+        posterSrc="/media/image/pulse-poster.jpg"
+        accentColor="#2DD4BF"
+        overlayOpacity="bg-[#08080B]/85"
+      />
 
       <div className="max-w-6xl mx-auto space-y-16 relative z-10">
         {/* Chapter Header */}
@@ -144,9 +150,6 @@ export default function PulseChapterSection() {
 
           {/* Right Column: Live Interactive Mission Stage */}
           <div className="lg:col-span-8 glass-card rounded-2xl p-8 border border-[#2DD4BF]/30 flex flex-col justify-between space-y-6 relative overflow-hidden">
-            {/* Background Graphic Cell Visualizer */}
-            <div className="absolute top-0 right-0 w-72 h-72 bg-radial from-[#2DD4BF]/20 via-[#FF4D5E]/05 to-transparent blur-3xl pointer-events-none" />
-
             <div className="space-y-6 relative z-10">
               <div className="flex items-center justify-between">
                 <span className="px-3 py-1 rounded-full bg-[#2DD4BF]/10 border border-[#2DD4BF]/30 font-mono text-xs text-[#2DD4BF]">

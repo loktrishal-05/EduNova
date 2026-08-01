@@ -30,7 +30,7 @@ const worldsData: WorldCardData[] = [
     accent: '#2DD4BF',
     accentBg: 'bg-[#2DD4BF]/10',
     accentBorder: 'border-[#2DD4BF]/30 hover:border-[#2DD4BF]',
-    glowClass: 'from-[#2DD4BF]/20 to-[#FF4D5E]/10',
+    glowClass: 'from-[#2DD4BF]/25 to-[#FF4D5E]/15',
     icon: <Activity className="w-6 h-6 text-[#2DD4BF]" />,
     tagline: 'Become a micro-cell explorer inside the human body.',
     description: 'Journey from the mouth through the digestive system, then expand into nervous, circulatory, and immune defense networks.',
@@ -46,7 +46,7 @@ const worldsData: WorldCardData[] = [
     accent: '#8B5CF6',
     accentBg: 'bg-[#8B5CF6]/10',
     accentBorder: 'border-[#8B5CF6]/30 hover:border-[#8B5CF6]',
-    glowClass: 'from-[#8B5CF6]/20 to-[#22D3EE]/10',
+    glowClass: 'from-[#8B5CF6]/25 to-[#22D3EE]/15',
     icon: <Beaker className="w-6 h-6 text-[#8B5CF6]" />,
     tagline: 'A safe virtual laboratory for explosive curiosity.',
     description: 'Master equipment, measure pH shifts, observe sublimation, and synthesize crystals without physical hazard.',
@@ -62,7 +62,7 @@ const worldsData: WorldCardData[] = [
     accent: '#F59E0B',
     accentBg: 'bg-[#F59E0B]/10',
     accentBorder: 'border-[#F59E0B]/30 hover:border-[#F59E0B]',
-    glowClass: 'from-[#F59E0B]/20 to-[#3B82F6]/10',
+    glowClass: 'from-[#F59E0B]/25 to-[#3B82F6]/15',
     icon: <Zap className="w-6 h-6 text-[#F59E0B]" />,
     tagline: 'Decode the invisible physics governing everyday life.',
     description: 'Investigate friction on skateboards, light reflection, sound waves, and electrical grid circuits in a living science city.',
@@ -107,7 +107,14 @@ export default function WorldSelectorSection() {
               onClick={() => handleSelectWorld(world.id, world.targetId)}
               className={`group relative rounded-2xl glass-card p-8 border ${world.accentBorder} transition-all duration-500 hover:-translate-y-2 flex flex-col justify-between cursor-pointer min-h-[460px] overflow-hidden`}
             >
-              {/* World Specific Background Glow */}
+              {/* Optional Poster Image Overlay with Dark Gradient Scrim */}
+              <div
+                className="absolute inset-0 bg-cover bg-center opacity-20 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+                style={{ backgroundImage: `url(${world.poster})` }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#08080B] via-[#08080B]/80 to-[#08080B]/40 pointer-events-none" />
+
+              {/* World Specific Accent Glow */}
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${world.glowClass} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`}
               />
@@ -115,7 +122,7 @@ export default function WorldSelectorSection() {
               {/* Header Info */}
               <div className="relative z-10 space-y-6">
                 <div className="flex items-center justify-between">
-                  <div className={`p-3 rounded-xl ${world.accentBg} border border-white/05`}>
+                  <div className={`p-3 rounded-xl ${world.accentBg} border border-white/05 backdrop-blur-md`}>
                     {world.icon}
                   </div>
                   <span className="font-mono text-xs uppercase tracking-widest text-[#9E9EA9]">

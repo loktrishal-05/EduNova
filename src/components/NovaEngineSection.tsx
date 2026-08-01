@@ -1,11 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Sparkles, Eye, Volume2, Gamepad2, Send, Cpu, Sliders, ShieldCheck, Check } from 'lucide-react';
+import Image from 'next/image';
+import { Sparkles, Eye, Volume2, Gamepad2, Send, Cpu, Check } from 'lucide-react';
 import { useNovaStore } from '@/store/useNovaStore';
 
 export default function NovaEngineSection() {
-  const { novaEngineState, setModality, toggleTutor } = useNovaStore();
+  const { novaEngineState, setModality } = useNovaStore();
   const [userQuery, setUserQuery] = useState('');
   const [chatMessages, setChatMessages] = useState<Array<{ sender: 'user' | 'nova'; text: string }>>([
     {
@@ -22,7 +23,6 @@ export default function NovaEngineSection() {
     setChatMessages(newMsgs);
     setUserQuery('');
 
-    // Simulate Nova AI response
     setTimeout(() => {
       setChatMessages((prev) => [
         ...prev,
@@ -158,13 +158,22 @@ export default function NovaEngineSection() {
             </div>
           </div>
 
-          {/* Right Column: Live Interactive AI Tutor Chat Widget */}
+          {/* Right Column: Live Interactive AI Tutor Chat Widget with Nova Mascot */}
           <div className="lg:col-span-6 glass-card rounded-2xl p-6 border border-[#2DD4BF]/30 flex flex-col justify-between space-y-4">
             {/* Chat Header */}
             <div className="flex items-center justify-between border-b border-white/08 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#2DD4BF] to-[#8B5CF6] flex items-center justify-center text-black">
-                  <Sparkles className="w-4 h-4 fill-white text-white" />
+                {/* Nova Mascot Avatar */}
+                {/* TODO: Swap nova-mascot.png between idle, thinking, and celebrating poses once multi-pose assets are generated */}
+                <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#2DD4BF]/40 bg-[#08080B] flex items-center justify-center shadow-lg shadow-[#2DD4BF]/20">
+                  <Image
+                    src="/media/image/nova-mascot.png"
+                    alt="Nova AI Tutor Mascot"
+                    width={40}
+                    height={40}
+                    className="w-full h-full object-cover"
+                    unoptimized
+                  />
                 </div>
                 <div>
                   <span className="font-display text-base font-medium text-white block">Nova Companion</span>

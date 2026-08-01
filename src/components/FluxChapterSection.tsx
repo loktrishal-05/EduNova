@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Beaker, Flame, Thermometer, Sparkles, RefreshCw, AlertCircle, TestTube } from 'lucide-react';
+import { Flame, TestTube, RefreshCw } from 'lucide-react';
 import { useNovaStore } from '@/store/useNovaStore';
+import ChapterBackgroundVideo from './ChapterBackgroundVideo';
 
 interface ReactionCombination {
   id: string;
@@ -22,7 +23,7 @@ const chemicalReactions: ReactionCombination[] = [
     id: 'acid-base',
     reagentA: 'Hydrochloric Acid (HCl)',
     reagentB: 'Phenolphthalein + Sodium Hydroxide (NaOH)',
-    resultColor: '#EC4899', // Bright Pink Phenolphthalein
+    resultColor: '#EC4899',
     resultName: 'Neutralization Endpoint',
     phValue: 8.3,
     tempChange: '+4.2°C (Exothermic)',
@@ -34,7 +35,7 @@ const chemicalReactions: ReactionCombination[] = [
     id: 'baking-soda-vinegar',
     reagentA: 'Acetic Acid (CH₃COOH)',
     reagentB: 'Sodium Bicarbonate (NaHCO₃)',
-    resultColor: '#22D3EE', // Cyan gas bubbling solution
+    resultColor: '#22D3EE',
     resultName: 'Carbon Dioxide Effervescence',
     phValue: 5.5,
     tempChange: '-2.1°C (Endothermic)',
@@ -46,7 +47,7 @@ const chemicalReactions: ReactionCombination[] = [
     id: 'copper-sulfate',
     reagentA: 'Copper Sulfate (CuSO₄)',
     reagentB: 'Ammonia Solution (NH₃)',
-    resultColor: '#3B82F6', // Deep Royal Blue Complex
+    resultColor: '#3B82F6',
     resultName: 'Tetraamminecopper(II) Complex',
     phValue: 10.2,
     tempChange: '+1.5°C',
@@ -78,8 +79,13 @@ export default function FluxChapterSection() {
 
   return (
     <section id="flux-chapter" className="relative py-28 px-6 md:px-12 bg-[#08080B] border-t border-white/05 overflow-hidden">
-      {/* Reactive Violet & Indicator Cyan Ambient Background Glow */}
-      <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-gradient-to-l from-[#8B5CF6]/15 to-[#22D3EE]/10 blur-[140px] pointer-events-none rounded-full" />
+      {/* Chapter Ambient Background Video */}
+      <ChapterBackgroundVideo
+        mp4Src="/media/video/flux-bg-loop.mp4"
+        posterSrc="/media/image/flux-poster.jpg"
+        accentColor="#8B5CF6"
+        overlayOpacity="bg-[#08080B]/85"
+      />
 
       <div className="max-w-6xl mx-auto space-y-16 relative z-10">
         {/* Chapter Header */}
@@ -144,12 +150,10 @@ export default function FluxChapterSection() {
 
           {/* Right Column: Reaction Beaker Stage */}
           <div className="lg:col-span-8 glass-card rounded-2xl p-8 border border-[#8B5CF6]/30 flex flex-col justify-between space-y-6 relative overflow-hidden">
-            {/* Real-time Reaction Vessel Visualizer */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
               {/* Animated Beaker Container */}
               <div className="md:col-span-5 flex flex-col items-center justify-center relative py-6">
                 <div className="relative w-44 h-56 border-4 border-white/20 border-t-0 rounded-b-3xl bg-white/02 overflow-hidden flex flex-col justify-end p-2 shadow-2xl">
-                  {/* Glass Graduation Marks */}
                   <div className="absolute top-4 left-3 space-y-4 font-mono text-[9px] text-white/30 select-none">
                     <div>- 200ml</div>
                     <div>- 150ml</div>
@@ -157,12 +161,10 @@ export default function FluxChapterSection() {
                     <div>- 50ml</div>
                   </div>
 
-                  {/* Pouring Animation Stream */}
                   {isPouring && (
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-full bg-gradient-to-b from-[#22D3EE] to-purple-500 animate-pulse" />
                   )}
 
-                  {/* Liquid Fill Level */}
                   <div
                     className="w-full rounded-b-2xl transition-all duration-1000 relative overflow-hidden"
                     style={{
@@ -171,7 +173,6 @@ export default function FluxChapterSection() {
                       boxShadow: `0 0 30px ${currentReaction.resultColor}80`,
                     }}
                   >
-                    {/* Bubbling CO2 Gas Animation if applicable */}
                     {reactionComplete && currentReaction.gasBubble && (
                       <div className="absolute inset-0 flex justify-around items-end overflow-hidden">
                         <span className="w-2 h-2 rounded-full bg-white/60 animate-bounce mb-2" />
@@ -202,13 +203,11 @@ export default function FluxChapterSection() {
                   </h3>
                 </div>
 
-                {/* Chemical Equation Box */}
                 <div className="p-3 rounded-lg bg-[#0D0D12] border border-white/10 font-mono text-xs text-[#22D3EE]">
                   <span className="text-[#5C5C68] block text-[10px] mb-1">BALANCED EQUATION</span>
                   {currentReaction.equation}
                 </div>
 
-                {/* Telemetry Stats */}
                 <div className="grid grid-cols-2 gap-3">
                   <div className="p-3 rounded-lg bg-white/03 border border-white/08">
                     <span className="font-mono text-[10px] text-[#9E9EA9] block">pH INDICATOR</span>
@@ -231,7 +230,6 @@ export default function FluxChapterSection() {
               </div>
             </div>
 
-            {/* Bottom Status */}
             <div className="pt-4 border-t border-white/08 flex items-center justify-between font-mono text-xs text-[#5C5C68]">
               <span>CHEMISTRY SIMULATION READY</span>
               <span className="text-[#8B5CF6]">MOLECULAR SYNTHESIS ACTIVE</span>

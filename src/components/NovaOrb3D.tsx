@@ -11,7 +11,6 @@ const vertexShader = `
   varying vec3 vPosition;
   varying float vNoise;
 
-  // Simplex 3D noise helper
   vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}
   vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
 
@@ -80,7 +79,6 @@ const vertexShader = `
     vNormal = normal;
     vPosition = position;
     
-    // Perlin noise displacement
     float noise = snoise(position * 1.8 + vec3(uTime * 0.35));
     vNoise = noise;
     
@@ -99,23 +97,17 @@ const fragmentShader = `
     vec3 normal = normalize(vNormal);
     vec3 viewDir = vec3(0.0, 0.0, 1.0);
     
-    // Fresnel rim intensity calculation
     float fresnel = pow(1.0 - max(dot(normal, viewDir), 0.0), 2.5);
     
-    // Warm -> Cool bioluminescent color palette
-    vec3 colorTeal = vec3(0.176, 0.831, 0.749);  // #2DD4BF
-    vec3 colorCrimson = vec3(1.0, 0.302, 0.369); // #FF4D5E
-    vec3 colorViolet = vec3(0.545, 0.361, 0.965); // #8B5CF6
-    vec3 colorAmber = vec3(0.961, 0.62, 0.043);  // #F59E0B
+    vec3 colorTeal = vec3(0.176, 0.831, 0.749);
+    vec3 colorCrimson = vec3(1.0, 0.302, 0.369);
+    vec3 colorViolet = vec3(0.545, 0.361, 0.965);
 
-    // Gradient mix driven by position & noise
     float mixFactor = sin(vPosition.y * 2.0 + uTime * 0.5) * 0.5 + 0.5;
     vec3 baseColor = mix(colorTeal, colorViolet, mixFactor);
     baseColor = mix(baseColor, colorCrimson, vNoise * 0.5 + 0.3);
     
     vec3 finalColor = baseColor + fresnel * colorTeal * 1.5;
-    
-    // Smooth translucent alpha edge
     float alpha = smoothstep(0.0, 0.6, fresnel + 0.5);
 
     gl_FragColor = vec4(finalColor, alpha);
@@ -158,26 +150,23 @@ function AnimatedOrb() {
 
 export default function NovaOrb3D({ className = "" }: { className?: string }) {
   const [hasError, setHasError] = useState(false);
-  const [isLowPower, setIsLowPower] = useState(false);
+  const [useVideoFallback, setUseVideoFallback] = useState(false);
 
   useEffect(() => {
-    // Check reduced motion or low-power preference
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isMobile = window.innerWidth < 768;
     if (prefersReducedMotion || isMobile) {
-      setIsLowPower(true);
+      setUseVideoFallback(true);
     }
   }, []);
 
-  if (hasError || isLowPower) {
-    return <CssNovaOrbFallback className={className} />;
+  if (hasError || useVideoFallback) {
+    return <HeroVideoFallback className={className} />;
   }
 
   return (
     <div className={`relative flex items-center justify-center ${className}`}>
-      {/* Ambient background glow */}
       <div className="absolute inset-0 bg-gradient-to-r from-teal-500/20 via-purple-500/20 to-amber-500/20 blur-3xl rounded-full scale-125 opacity-50 pointer-events-none" />
-      
       <Canvas
         camera={{ position: [0, 0, 4.5], fov: 45 }}
         onError={() => setHasError(true)}
@@ -190,16 +179,22 @@ export default function NovaOrb3D({ className = "" }: { className?: string }) {
   );
 }
 
-export function CssNovaOrbFallback({ className = "" }: { className?: string }) {
+export function HeroVideoFallback({ className = "" }: { className?: string }) {
   return (
     <div className={`relative flex items-center justify-center ${className}`}>
-      <div className="css-orb">
-        <div className="css-orb-blob css-orb-blob-1" />
-        <div className="css-orb-blob css-orb-blob-2" />
-        <div className="css-orb-blob css-orb-blob-3" />
+      <div className="relative w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] rounded-full overflow-hidden border border-white/10 shadow-2xl glass-card flex items-center justify-center">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/media/image/hero-poster.jpg"
+          className="w-full h-full object-cover rounded-full"
+        >
+          <source src="/media/video/hero-orb-loop.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#2DD4BF]/20 via-[#8B5CF6]/20 to-transparent pointer-events-none" />
       </div>
-      {/* Core glowing center */}
-      <div className="absolute w-32 h-32 rounded-full bg-gradient-to-tr from-[#2DD4BF] via-[#8B5CF6] to-[#FF4D5E] blur-lg opacity-80 animate-pulse" />
     </div>
   );
 }
