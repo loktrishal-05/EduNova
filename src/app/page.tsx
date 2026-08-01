@@ -10,6 +10,7 @@ import PulseChapterSection from '@/components/PulseChapterSection';
 import FluxChapterSection from '@/components/FluxChapterSection';
 import MotionChapterSection from '@/components/MotionChapterSection';
 import BioGameQuestSection from '@/components/BioGameQuestSection';
+import ChemGameQuestSection from '@/components/ChemGameQuestSection';
 import PhyGameQuestSection from '@/components/PhyGameQuestSection';
 import SubjectVideoBrowserSection from '@/components/SubjectVideoBrowserSection';
 import NovaEngineSection from '@/components/NovaEngineSection';
@@ -44,10 +45,13 @@ export default function Home() {
           {/* Chapter 6: MOTION (Physics Everyday Science City Trajectory) */}
           <MotionChapterSection />
 
-          {/* Bio Quest Video Game Hub (Interactive 5-Level Biology Quest) */}
+          {/* Bio Quest Video Game Hub (5-Level Biology Quest) */}
           <BioGameQuestSection />
 
-          {/* Physics Quest Video Game Hub (Interactive 4-Level Physics Quest) */}
+          {/* Chem Quest Video Game Hub (5-Level Chemistry Quest) */}
+          <ChemGameQuestSection />
+
+          {/* Physics Quest Video Game Hub (4-Level Physics Quest) */}
           <PhyGameQuestSection />
 
           {/* Subject Video Curriculum Browser */}

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Sparkles, Compass, UserCheck, Video, Gamepad2, Zap } from 'lucide-react';
+import { Sparkles, Compass, UserCheck, Video, Gamepad2, Zap, Beaker } from 'lucide-react';
 import { useNovaStore } from '@/store/useNovaStore';
 
 export default function Navbar() {
@@ -49,14 +49,14 @@ export default function Navbar() {
         </Link>
 
         {/* Quiet Nav Links */}
-        <div className="hidden lg:flex items-center gap-5 text-xs font-medium font-body text-[#9E9EA9]">
+        <div className="hidden lg:flex items-center gap-4 text-xs font-medium font-body text-[#9E9EA9]">
           <button
             onClick={() => scrollToSection('pulse-chapter')}
             className={`transition-colors hover:text-[#2DD4BF] ${
               activeWorld === 'pulse' ? 'text-[#2DD4BF] font-semibold' : ''
             }`}
           >
-            PULSE <span className="text-[10px] font-mono text-white/30 ml-0.5">(Bio)</span>
+            PULSE
           </button>
           <button
             onClick={() => scrollToSection('flux-chapter')}
@@ -64,7 +64,7 @@ export default function Navbar() {
               activeWorld === 'flux' ? 'text-[#8B5CF6] font-semibold' : ''
             }`}
           >
-            FLUX <span className="text-[10px] font-mono text-white/30 ml-0.5">(Chem)</span>
+            FLUX
           </button>
           <button
             onClick={() => scrollToSection('motion-chapter')}
@@ -72,7 +72,7 @@ export default function Navbar() {
               activeWorld === 'motion' ? 'text-[#F59E0B] font-semibold' : ''
             }`}
           >
-            MOTION <span className="text-[10px] font-mono text-white/30 ml-0.5">(Phys)</span>
+            MOTION
           </button>
           <button
             onClick={() => scrollToSection('bio-quest-game')}
@@ -82,18 +82,18 @@ export default function Navbar() {
             Bio Quest
           </button>
           <button
+            onClick={() => scrollToSection('chem-quest-game')}
+            className="transition-colors hover:text-white flex items-center gap-1 text-[#8B5CF6] font-semibold"
+          >
+            <Beaker className="w-3.5 h-3.5 text-[#8B5CF6]" />
+            Chem Quest
+          </button>
+          <button
             onClick={() => scrollToSection('phy-quest-game')}
             className="transition-colors hover:text-white flex items-center gap-1 text-[#F59E0B] font-semibold"
           >
             <Zap className="w-3.5 h-3.5 text-[#F59E0B]" />
             Physics Quest
-          </button>
-          <button
-            onClick={() => scrollToSection('subject-videos')}
-            className="transition-colors hover:text-white flex items-center gap-1"
-          >
-            <Video className="w-3.5 h-3.5 text-[#8B5CF6]" />
-            Curriculum
           </button>
         </div>
 
