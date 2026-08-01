@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Sparkles, Compass, UserCheck, Video, Gamepad2 } from 'lucide-react';
+import { Sparkles, Compass, UserCheck, Video, Gamepad2, Zap } from 'lucide-react';
 import { useNovaStore } from '@/store/useNovaStore';
 
 export default function Navbar() {
@@ -79,7 +79,14 @@ export default function Navbar() {
             className="transition-colors hover:text-white flex items-center gap-1 text-[#2DD4BF] font-semibold"
           >
             <Gamepad2 className="w-3.5 h-3.5 text-[#2DD4BF]" />
-            Bio Quest Game
+            Bio Quest
+          </button>
+          <button
+            onClick={() => scrollToSection('phy-quest-game')}
+            className="transition-colors hover:text-white flex items-center gap-1 text-[#F59E0B] font-semibold"
+          >
+            <Zap className="w-3.5 h-3.5 text-[#F59E0B]" />
+            Physics Quest
           </button>
           <button
             onClick={() => scrollToSection('subject-videos')}
@@ -87,13 +94,6 @@ export default function Navbar() {
           >
             <Video className="w-3.5 h-3.5 text-[#8B5CF6]" />
             Curriculum
-          </button>
-          <button
-            onClick={() => scrollToSection('nova-engine')}
-            className="transition-colors hover:text-white flex items-center gap-1"
-          >
-            <Sparkles className="w-3 h-3 text-[#2DD4BF]" />
-            Nova Engine
           </button>
         </div>
 
