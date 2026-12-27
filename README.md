@@ -1,5 +1,11 @@
 # 🌌 EduNova — AI-Driven Gamified Science Education Platform
 
+**▶ Live: https://edu-nova-dun.vercel.app** (no sign-in needed)
+
+Learners pick a science world, watch short lesson videos and answer questions at set points in each one.
+
+> **Prototype note:** the "Ask Nova" chat on the live site is a scripted demo. It gives the same prepared reply to every question and does not call an AI model.
+
 EduNova is a premium, story-driven science learning platform designed for children aged 8–15. Built around three distinct narrative worlds—**PULSE (Biology)**, **FLUX (Chemistry)**, and **MOTION (Physics)**—EduNova replaces traditional textbook memorization with cinematic 3D visuals, video-quiz game hubs, and adaptive AI telemetry.
 
 ---
